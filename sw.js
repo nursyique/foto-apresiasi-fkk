@@ -1,6 +1,6 @@
 // Service worker: makes the app installable and usable offline.
 // Bump CACHE (v2, v3...) whenever you replace the frame or icons.
-const CACHE = "fkk-apresiasi-2026-v1";
+const CACHE = "fkk-apresiasi-2026-v2";
 const ASSETS = [
   "./", "index.html", "style.css", "app.js", "config.js", "manifest.webmanifest",
   "vendor/qrcode.js", "assets/frame-portrait.png",
