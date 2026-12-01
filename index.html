@@ -3,128 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Photobooth Apresiasi FKK 2026</title>
-  <meta name="description" content="Photobooth Majlis Apresiasi Fakulti Kejuruteraan Kimia 2026">
+  <title>Majlis Telah Tamat</title>
+  <meta name="description" content="Photobooth Majlis Apresiasi Fakulti Kejuruteraan Kimia 2026 telah ditutup. Terima kasih.">
   <meta name="theme-color" content="#0a0a0c">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Apresiasi FKK">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root { --bg: #0a0a0c; --text: #f4f4f6; --muted: #a9a9b3; --red: #d61420; --line: #2c2c33; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: radial-gradient(120% 80% at 50% 0%, #2a0a0d 0%, var(--bg) 60%) fixed, var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      padding: calc(24px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+    main { width: 100%; max-width: 440px; text-align: center; }
+    .banner {
+      width: 100%; aspect-ratio: 1125 / 520; border-radius: 14px; border: 1px solid var(--line);
+      background: url("assets/frame-portrait.png") center top / 100% auto no-repeat, #000;
+      box-shadow: 0 20px 50px rgba(0,0,0,.6);
+    }
+    .kicker { margin: 28px 0 0; color: #ff3340; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; font-size: .85rem; }
+    h1 {
+      margin: 8px 0 12px; font-size: clamp(1.9rem, 8vw, 2.4rem); line-height: 1.15;
+      background: linear-gradient(180deg, #fff 0%, #c9c9d1 55%, #8e8e99 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    p { margin: 0 0 12px; line-height: 1.55; }
+    .muted { color: var(--muted); }
+    .bar { width: 64px; height: 4px; background: var(--red); border-radius: 2px; margin: 22px auto; }
+    .tagline { font-style: italic; color: var(--muted); }
+  </style>
 </head>
 <body>
-  <!-- ================= UTAMA ================= -->
-  <section id="home" class="screen active">
-    <div class="home-inner">
-      <div class="home-frame">
-        <img src="assets/frame-portrait.png" alt="Bingkai Majlis Apresiasi Fakulti Kejuruteraan Kimia 2026">
-        <div class="home-frame-cam" aria-hidden="true">📸</div>
-      </div>
-      <h1>Photobooth</h1>
-      <p class="sub">Majlis Apresiasi<br>Fakulti Kejuruteraan Kimia 2026</p>
-      <p class="tagline">“Merai Dedikasi, Memacu Kecemerlangan”</p>
-
-      <button id="startBtn" class="btn primary big">📸 Ambil Gambar</button>
-      <div class="row">
-        <label class="btn" aria-label="Pilih gambar dari galeri">
-          <input id="homeFileInput" type="file" accept="image/*" hidden>🖼️ Dari Galeri
-        </label>
-        <button id="qrBtn" class="btn">🔳 Kod QR</button>
-      </div>
-
-      <button id="installBtn" class="btn ghost hidden">⬇️ Pasang Aplikasi</button>
-      <p id="iosHint" class="hint hidden">iPhone/iPad: tekan <b>Kongsi</b> kemudian <b>“Add to Home Screen”</b> untuk pasang aplikasi.</p>
-      <p id="queueInfo" class="hint hidden"></p>
-    </div>
-  </section>
-
-  <!-- ================= KAMERA ================= -->
-  <section id="camera" class="screen">
-    <div class="topbar">
-      <button id="backBtn" class="icon-btn" aria-label="Kembali">←</button>
-      <span>Kamera</span>
-      <span class="icon-btn-spacer"></span>
-    </div>
-
-    <div class="stage-wrap">
-      <div id="stage" class="stage">
-        <div id="win" class="win"><video id="video" playsinline autoplay muted></video></div>
-        <img id="overlay" class="overlay" src="assets/frame-portrait.png" alt="">
-        <div id="countdown" class="countdown hidden">3</div>
-        <div id="flash" class="flash"></div>
-        <div id="camError" class="cam-error hidden">
-          <p>Kamera tidak dapat dibuka.</p>
-          <p class="small">Benarkan akses kamera dalam tetapan pelayar, atau guna butang <b>Galeri</b> di bawah.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="zoom-row">
-      <span aria-hidden="true">−</span>
-      <input id="zoom" type="range" min="0" max="100" value="100" aria-label="Zum">
-      <span aria-hidden="true">+</span>
-    </div>
-
-    <div class="controls">
-      <label class="ctrl" aria-label="Pilih gambar dari galeri">
-        <input id="fileInput" type="file" accept="image/*" hidden>
-        <span class="ctrl-ico">🖼️</span><span>Galeri</span>
-      </label>
-      <button id="shutterBtn" class="shutter" aria-label="Ambil gambar"><span></span></button>
-      <button id="flipBtn" class="ctrl" aria-label="Tukar kamera">
-        <span class="ctrl-ico">🔄</span><span>Tukar</span>
-      </button>
-    </div>
-  </section>
-
-  <!-- ================= HASIL ================= -->
-  <section id="result" class="screen">
-    <div class="topbar">
-      <button id="retakeTop" class="icon-btn" aria-label="Ambil semula">←</button>
-      <span>Gambar Anda</span>
-      <button id="homeTop" class="icon-btn" aria-label="Laman utama">⌂</button>
-    </div>
-    <div class="result-wrap"><img id="resultImg" alt="Gambar dengan bingkai"></div>
-    <div class="side">
-      <div id="uploadStatus" class="status"></div>
-      <p id="iosSaveHint" class="hint hidden">Tekan <b>Simpan ke Foto</b>, kemudian pilih <b>“Save Image”</b>. Atau tekan lama pada gambar → <b>“Save to Photos”</b>.</p>
-      <div class="actions">
-        <button id="downloadBtn" class="btn primary">⬇️ Muat Turun</button>
-        <button id="shareBtn" class="btn hidden">📤 Kongsi</button>
-        <button id="retakeBtn" class="btn ghost">📸 Ambil Semula</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= KOD QR ================= -->
-  <section id="qr" class="screen">
-    <div class="topbar no-print">
-      <button id="qrBack" class="icon-btn" aria-label="Kembali">←</button>
-      <span>Kod QR Tetamu</span>
-      <span class="icon-btn-spacer"></span>
-    </div>
-    <div class="qr-wrap">
-      <div class="qr-card">
-        <p class="qr-kicker">Photobooth</p>
-        <h2>Majlis Apresiasi<br>Fakulti Kejuruteraan Kimia 2026</h2>
-        <div id="qrCode" class="qr-code" role="img" aria-label="Kod QR ke aplikasi photobooth"></div>
-        <p class="qr-step">Imbas dengan kamera telefon, ambil gambar berbingkai &amp; simpan!</p>
-        <p id="qrUrl" class="qr-url"></p>
-      </div>
-      <div class="actions no-print">
-        <button id="printBtn" class="btn primary">🖨️ Cetak</button>
-        <button id="copyBtn" class="btn">🔗 Salin Link</button>
-      </div>
-    </div>
-  </section>
-
-  <canvas id="canvas" hidden></canvas>
-
-  <script src="config.js"></script>
-  <script src="vendor/qrcode.js"></script>
-  <script src="app.js"></script>
+  <main>
+    <div class="banner" role="img" aria-label="Majlis Apresiasi Fakulti Kejuruteraan Kimia 2026"></div>
+    <p class="kicker">Photobooth ditutup</p>
+    <h1>Terima kasih!</h1>
+    <p>Majlis Apresiasi Fakulti Kejuruteraan Kimia 2026 telah selesai, dan photobooth ini tidak lagi menerima gambar.</p>
+    <p class="muted">Terima kasih kerana bersama-sama memeriahkan majlis.</p>
+    <div class="bar"></div>
+    <p class="tagline">“Merai Dedikasi, Memacu Kecemerlangan”</p>
+  </main>
 </body>
 </html>
